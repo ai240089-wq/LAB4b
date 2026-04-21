@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lab 4B</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+<h1>Check Console (F12)</h1>
+
+<script>
+$(document).ready(function(){
+
+  console.log("JS Loaded");
+
+  fetch("books.json")
+    .then(response => response.json())
+    .then(data => {
+      console.log("First Book Title:", data.books[0].title);
+      console.log("Second Book Author:", data.books[1].author);
+
+      data.books.forEach(book => {
+        console.log("Genres:", book.genres.join(", "));
+      });
+    })
+    .catch(error => {
+      console.log("ERROR loading JSON:", error);
+    });
+
+});
+</script>
+
+</body>
+</html>
